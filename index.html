@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ziyodbek Abdusattorov — Backend & DevOps Muhandisi</title>
+<meta name="description" content="Ziyodbek Abdusattorov — Backend dasturchi, DevOps muhandisi va IT Mentor. Python, FastAPI, PostgreSQL asosida barqaror tizimlar quraman.">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Ziyodbek Abdusattorov — Backend & DevOps Muhandisi">
+<meta property="og:description" content="Backend dasturchi, DevOps muhandisi va IT Mentor.">
+<meta property="og:image" content="10.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230a0a0a%22/><text x=%2250%22 y=%2268%22 font-size=%2264%22 text-anchor=%2２middle%２ fill=%2２%23d6ff3e%２ font-family=%2２sans-serif%２>Z</text></svg>">
+
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css２?family=Space+Mono:wght@400;700&display=swap">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#0a0a0a',
+          panel: '#111114',
+          ink: '#f5f4ef',
+          mute: '#8c8c93',
+          accent: '#d6ff3e',
+        },
+        fontFamily: {
+          display: ['"Clash Display"', 'sans-serif'],
+          sans: ['"General Sans"', 'sans-serif'],
+          mono: ['"Space Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+
+<link rel="stylesheet" href="style.css">
+<noscript>
+  <style>
+    #preloader{ display:none !important; }
+    .reveal-up, .hero-fade, .line-inner, .project-row{ opacity:1 !important; transform:none !important; }
+  </style>
+</noscript>
+</head>
+<body class="bg-bg text-ink font-sans antialiased selection:bg-accent selection:text-bg">
+
+<!-- Film grain overlay -->
+<div class="grain-overlay"></div>
+
+<!-- Preloader -->
+<div id="preloader" class="fixed inset-0 z-[100] bg-bg flex flex-col items-center justify-center">
+  <div class="font-mono text-xs uppercase tracking-[0.3em] text-mute mb-4">Yuklanmoqda</div>
+  <div id="preloader-count" class="font-display text-[14vw] md:text-[7vw] leading-none text-ink">000</div>
+</div>
+<script>
+  // Watchdog: if a CDN script fails to load for any reason, don't let the preloader block the site forever.
+  setTimeout(function () {
+    var pre = document.getElementById('preloader');
+    if (pre && pre.style.display !== 'none') {
+      pre.style.transition = 'opacity .5s ease';
+      pre.style.opacity = '0';
+      setTimeout(function () { pre.style.display = 'none'; }, 500);
+    }
+  }, 4500);
+</script>
+
+<!-- Custom cursor (desktop only, enabled via JS) -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- Nav -->
+<nav class="fixed top-0 left-0 w-full z-50 mix-blend-difference">
+  <div class="max-w-[1680px] mx-auto px-6 md:px-10 h-20 md:h-24 flex items-center justify-between">
+    <a href="#hero" data-lenis-link class="font-display text-lg md:text-xl text-white">Ziyodbek<span class="text-accent">.</span></a>
+
+    <div class="hidden md:flex items-center gap-10 font-mono text-[11px] uppercase tracking-[0.2em] text-white/90">
+      <a href="#about" data-lenis-link class="nav-link">Men</a>
+      <a href="#experience" data-lenis-link class="nav-link">Tajriba</a>
+      <a href="#projects" data-lenis-link class="nav-link">Loyihalar</a>
+      <a href="#skills" data-lenis-link class="nav-link">Ko'nikmalar</a>
+    </div>
+
+    <a href="#contact" data-lenis-link class="magnetic hidden md:inline-flex items-center gap-2 border border-white/30 rounded-full px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white">
+      Bog'lanish
+    </a>
+
+    <button id="menu-toggle" class="md:hidden relative w-8 h-6 text-white" aria-label="Menyuni ochish">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile fullscreen menu -->
+<div id="mobile-menu" class="fixed inset-0 z-40 bg-bg/97 backdrop-blur-xl flex flex-col items-center justify-center gap-7 md:hidden opacity-0 pointer-events-none">
+  <a href="#about" data-menu-link class="font-display text-4xl">Men haqimda</a>
+  <a href="#experience" data-menu-link class="font-display text-4xl">Tajriba</a>
+  <a href="#projects" data-menu-link class="font-display text-4xl">Loyihalar</a>
+  <a href="#skills" data-menu-link class="font-display text-4xl">Ko'nikmalar</a>
+  <a href="#contact" data-menu-link class="font-display text-4xl text-accent">Aloqa</a>
+</div>
+
+<main>
+
+  <section id="hero" class="relative h-[100svh] w-full overflow-hidden flex flex-col justify-between px-6 md:px-10 pt-28 md:pt-32 pb-10">
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-transparent to-bg"></div>
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_35%,#0a0a0a_92%)]"></div>
+
+    <div class="relative z-10 flex items-start justify-between font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] text-mute hero-fade">
+      <span>Backend &amp; DevOps</span>
+      <span id="clock">Namangan, UZ</span>
+    </div>
+
+    <div class="relative z-10">
+      <h1 class="font-display font-medium leading-[0.94] text-[clamp(2.3rem,9vw,7.2rem)] tracking-tight hero-title">
+        <div class="line-mask"><span class="line-inner">Ziyodbek Abdusattorov.</span></div>
+        <div class="line-mask"><span class="line-inner">DevOps.</span></div>
+        <div class="line-mask"><span class="line-inner text-accent">Backend yaratish.</span></div>
+      </h1>
+
+      <div class="mt-8 md:mt-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <p class="hero-fade max-w-md text-mute text-base md:text-lg">Backend dasturchi, DevOps muhandisi va IT Mentor.</p>
+        <p class="hero-fade max-w-sm text-accent font-display text-lg md:text-xl italic">Har bir qator kod — barqaror va kengayuvchan tizim uchun mustahkam poydevor.</p>
+      </div>
+    </div>
+
+    <div class="relative z-10 flex items-center justify-center hero-fade">
+      <div class="flex flex-col items-center gap-3 text-mute">
+        <span class="font-mono text-[10px] uppercase tracking-[0.3em]">Aylantiring</span>
+        <span class="scroll-line"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="relative border-t border-white/10">
+    <div class="max-w-[1680px] mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-10 md:gap-20">
+
+      <div class="md:sticky md:top-0 md:h-screen flex flex-col justify-center py-20 md:py-0">
+        <span class="reveal-up font-mono text-xs uppercase tracking-[0.2em] text-accent mb-6">01 / Men haqimda</span>
+        <div class="reveal-up relative w-full max-w-sm aspect-[4/5] overflow-hidden rounded-2xl border border-white/10">
+          <img src="10.jpg" alt="Ziyodbek Abdusattorov portreti" class="w-full h-full object-cover grayscale-[35%]" style="image-orientation:from-image;">
+          <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 glass rounded-xl px-4 py-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.15em] text-accent">Ichki ishlar va Adliya tizimidagi amaliyot</div>
+            <div class="text-xs text-mute mt-0.5">School 21 IT hamjamiyati</div>
+          </div>
+        </div>
+        <div class="mt-6 font-display text-2xl">Abdusattorov Ziyodbek</div>
+        <div class="text-mute text-sm mt-1">Backend Developer · Data Architecture Engineer · IT Mentor</div>
+      </div>
+
+      <div class="py-24 md:py-40 flex flex-col gap-14 md:gap-16">
+        <p class="reveal-up text-2xl md:text-4xl font-display leading-snug">
+          Men <span class="text-accent">School 21</span> IT hamjamiyatining faol a'zosi va ko'ngillilar a'zosiman. 
+        </p>
+        <p class="reveal-up text-lg md:text-2xl text-mute leading-relaxed">
+          Asosiy yo'nalishlarim — <strong class="text-ink font-medium">Python, FastAPI, Uvicorn va PostgreSQL</strong> texnologiyalari orqali mustahkam va kengayuvchan backend arxitekturalarini yaratish hamda tizimlarni optimallashtirish.
+        </p>
+        <p class="reveal-up text-lg md:text-2xl text-mute leading-relaxed">
+          Bo'sh vaqtimda turli hakatonlarda ishtirok etaman va faol IT kommyunitilar a'zosiman.
+        </p>
+
+        <div class="reveal-up grid grid-cols-3 gap-6 border-t border-white/10 pt-10">
+          <div>
+            <div class="counter font-display text-4xl md:text-5xl text-accent" data-count="6">0</div>
+            <div class="text-mute text-[11px] md:text-xs uppercase tracking-wide mt-2">Loyihalar</div>
+          </div>
+          <div>
+            <div class="counter font-display text-4xl md:text-5xl text-accent" data-count="26">0</div>
+            <div class="text-mute text-[11px] md:text-xs uppercase tracking-wide mt-2">Audit</div>
+          </div>
+          <div>
+            <div class="counter font-display text-4xl md:text-5xl text-accent" data-count="19">0</div>
+            <div class="text-mute text-[11px] md:text-xs uppercase tracking-wide mt-2">Dasturiy ta'minot</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="relative bg-panel/40 border-t border-white/10">
+    <div class="exp-pin relative h-screen overflow-x-auto overflow-y-hidden sm:overflow-hidden snap-x snap-mandatory sm:snap-none">
+      <div class="exp-track h-full flex items-center gap-6 md:gap-8 pl-6 md:pl-10 w-max">
+
+        <div class="shrink-0 w-[82vw] md:w-[28vw] pr-6 snap-center">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent">02 / Tajriba</span>
+          <h2 class="font-display text-[clamp(2rem,5vw,3.75rem)] mt-4 leading-[0.95]">Tajriba &amp;<br>Yetakchilik</h2>
+          <p class="text-mute mt-6 max-w-sm text-sm md:text-base">
+            <span class="sm:hidden">Kartalarni ko'rish uchun chapga suring.</span>
+            <span class="hidden sm:inline">Gorizontal skroll — davom etish uchun pastga qarab aylantiring.</span>
+          </p>
+        </div>
+
+        <article class="exp-card group shrink-0 w-[82vw] md:w-[44vw] h-[68vh] md:h-[62vh] relative rounded-3xl overflow-hidden border border-white/10 snap-center">
+          <img src="1.jpg" alt="" class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 opacity-40 group-hover:opacity-60 transition-all duration-700 ease-out">
+          <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-transparent"></div>
+          <div class="relative h-full flex flex-col justify-end p-7 md:p-10">
+            <span class="font-mono text-xs text-accent">Bublsoft</span>
+            <h3 class="font-display text-2xl md:text-4xl mt-3">Texnik Mentor</h3>
+            <p class="text-mute mt-4 max-w-md text-sm md:text-base">Bublsoft kompaniyasida texnik mentor. Ma'lumotlar tahlili, loyiha boshqaruvi va kiberxavfsizlik bo'yicha amaliyotchilarga ustozlik qildim.</p>
+          </div>
+        </article>
+
+        <article class="exp-card group shrink-0 w-[82vw] md:w-[44vw] h-[68vh] md:h-[62vh] relative rounded-3xl overflow-hidden border border-white/10 snap-center">
+          <img src="13.jpg" alt="" class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 opacity-40 group-hover:opacity-60 transition-all duration-700 ease-out">
+          <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-transparent"></div>
+          <div class="relative h-full flex flex-col justify-end p-7 md:p-10">
+            <span class="font-mono text-xs text-accent">12-martdan boshlab</span>
+            <h3 class="font-display text-2xl md:text-4xl mt-3">Ma'lumotlar tahlili va arxitekturasi muhandisi</h3>
+            <p class="text-mute mt-4 max-w-md text-sm md:text-base">PostgreSQL asosidagi backend arxitekturalarini loyihalashtirish va tizimlarni optimallashtirish.</p>
+          </div>
+        </article>
+
+        <article class="exp-card group shrink-0 w-[82vw] md:w-[44vw] h-[68vh] md:h-[62vh] relative rounded-3xl overflow-hidden border border-white/10 snap-center">
+          <img src="7.jpg" alt="" class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 opacity-40 group-hover:opacity-60 transition-all duration-700 ease-out">
+          <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-transparent"></div>
+          <div class="relative h-full flex flex-col justify-end p-7 md:p-10">
+            <span class="font-mono text-xs text-accent">2023 — Hozirgi kungacha</span>
+            <h3 class="font-display text-2xl md:text-4xl mt-3">IT Mentor &amp; Hamjamiyat Yetakchisi</h3>
+            <p class="text-mute mt-4 max-w-md text-sm md:text-base">School 21 1 - bitiruvchisi, Startup guruhlar azosi, O'zbekiston volontyori</p>
+          </div>
+        </article>
+
+        <a href="#projects" data-lenis-link class="exp-card group shrink-0 w-[70vw] md:w-[24vw] h-[68vh] md:h-[62vh] relative rounded-3xl overflow-hidden border border-white/10 flex flex-col justify-end p-7 md:p-10 magnetic snap-center">
+          <span class="font-mono text-xs text-mute">Keyingi bo'lim</span>
+          <h3 class="font-display text-2xl md:text-3xl mt-3 group-hover:text-accent transition-colors">Loyihalarni ko'rish →</h3>
+        </a>
+
+        <div class="shrink-0 w-[10vw]"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="relative border-t border-white/10">
+    <div class="max-w-[1680px] mx-auto px-6 md:px-10 py-24 md:py-40">
+      <span class="reveal-up font-mono text-xs uppercase tracking-[0.2em] text-accent">03 / Loyihalar</span>
+      <h2 class="reveal-up font-display text-[clamp(2rem,5vw,3.75rem)] mt-4 mb-16 md:mb-20">Tanlangan Loyihalar</h2>
+
+      <div class="projects-list border-t border-white/10">
+
+        <div class="project-row group border-b border-white/10 py-8 md:py-10" data-preview-index="0">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 cursor-pointer">
+            <div class="flex items-baseline gap-4 md:gap-8">
+              <span class="font-mono text-sm text-mute w-6">01</span>
+              <h3 class="font-display text-2xl md:text-4xl group-hover:text-accent group-hover:translate-x-2 transition-all duration-500">Edutech Platformasi Arxitekturasi</h3>
+            </div>
+            <span class="font-mono text-[11px] text-mute uppercase tracking-wide pl-10 md:pl-0 md:text-right">PostgreSQL · API · Analitika</span>
+          </div>
+          <p class="pl-10 md:pl-14 mt-3 max-w-xl text-mute text-sm md:text-base">Samaradorlik analitikasi va API integratsiyalariga ega keng qamrovli PostgreSQL backend tizimini loyihalashtirdim.</p>
+        </div>
+
+        <div class="project-row group border-b border-white/10 py-8 md:py-10" data-preview-index="1">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 cursor-pointer">
+            <div class="flex items-baseline gap-4 md:gap-8">
+              <span class="font-mono text-sm text-mute w-6">02</span>
+              <h3 class="font-display text-2xl md:text-4xl group-hover:text-accent group-hover:translate-x-2 transition-all duration-500">Tizimlarni Raqamlashtirish</h3>
+            </div>
+            <span class="font-mono text-[11px] text-mute uppercase tracking-wide pl-10 md:pl-0 md:text-right">Audit · Ma'muriy tizim</span>
+          </div>
+          <p class="pl-10 md:pl-14 mt-3 max-w-xl text-mute text-sm md:text-base">100 + ta xodimlar va 19 ta dasturiy ta'minot ilovalari xaritasini o'z ichiga olgan ma'muriy elektron tizim auditi.</p>
+        </div>
+
+        <div class="project-row group border-b border-white/10 py-8 md:py-10" data-preview-index="2">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 cursor-pointer">
+            <div class="flex items-baseline gap-4 md:gap-8">
+              <span class="font-mono text-sm text-mute w-6">03</span>
+              <h3 class="font-display text-2xl md:text-4xl group-hover:text-accent group-hover:translate-x-2 transition-all duration-500">Interaktiv Veb-loyihalar</h3>
+            </div>
+            <span class="font-mono text-[11px] text-mute uppercase tracking-wide pl-10 md:pl-0 md:text-right">Vercel · JavaScript</span>
+          </div>
+          <p class="pl-10 md:pl-14 mt-3 max-w-xl text-mute text-sm md:text-base">Maxsus JS moslashuvchan tadbir sahifalari.</p>
+        </div>
+
+        <div class="project-row group border-b border-white/10 py-8 md:py-10" data-preview-index="3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 cursor-pointer">
+            <div class="flex items-baseline gap-4 md:gap-8">
+              <span class="font-mono text-sm text-mute w-6">04</span>
+              <h3 class="font-display text-2xl md:text-4xl group-hover:text-accent group-hover:translate-x-2 transition-all duration-500">CNN Tibbiy Tasvirlarni Qayta Ishlash</h3>
+            </div>
+            <span class="font-mono text-[11px] text-mute uppercase tracking-wide pl-10 md:pl-0 md:text-right">CNN · Machine Learning</span>
+          </div>
+          <p class="pl-10 md:pl-14 mt-3 max-w-xl text-mute text-sm md:text-base">Dermatologik holatlarni aniqlash uchun Konvolyutsion neyron tarmoqlarini (CNN) o'rgatish maqsadida ma'lumotlar to'plamini shakllantirish.</p>
+        </div>
+
+        <div class="project-row group border-b border-white/10 py-8 md:py-10" data-preview-index="4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 cursor-pointer">
+            <div class="flex items-baseline gap-4 md:gap-8">
+              <span class="font-mono text-sm text-mute w-6">05</span>
+              <h3 class="font-display text-2xl md:text-4xl group-hover:text-accent group-hover:translate-x-2 transition-all duration-500">GameDev Texnik Spiker</h3>
+            </div>
+            <span class="font-mono text-[11px] text-mute uppercase tracking-wide pl-10 md:pl-0 md:text-right">GameDev · Spiker</span>
+          </div>
+          <p class="pl-10 md:pl-14 mt-3 max-w-xl text-mute text-sm md:text-base">GameDev sohasidagi professional yo'nalishlar bo'yicha interaktiv taqdimot va ekspert ma'ruzasi.</p>
+        </div>
+
+        <div class="project-row group border-b border-white/10 py-8 md:py-10" data-preview-index="5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 cursor-pointer">
+            <div class="flex items-baseline gap-4 md:gap-8">
+              <span class="font-mono text-sm text-mute w-6">06</span>
+              <h3 class="font-display text-2xl md:text-4xl group-hover:text-accent group-hover:translate-x-2 transition-all duration-500">DevOps Monitoring Skripti</h3>
+            </div>
+            <span class="font-mono text-[11px] text-mute uppercase tracking-wide pl-10 md:pl-0 md:text-right">Shell · Python · Linux</span>
+          </div>
+          <p class="pl-10 md:pl-14 mt-3 max-w-xl text-mute text-sm md:text-base">Shell va Python yordamida server resurslarini kuzatish hamda zaxira nusxalashni avtomatlashtiruvchi monitoring tizimi.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="project-preview" class="hidden md:block fixed top-0 left-0 w-[260px] h-[340px] rounded-2xl overflow-hidden pointer-events-none z-40 glass opacity-0">
+      <canvas id="preview-canvas" width="260" height="340" class="w-full h-full"></canvas>
+    </div>
+  </section>
+
+  <section id="skills" class="relative border-t border-white/10 overflow-hidden">
+    <div class="max-w-[1680px] mx-auto px-6 md:px-10 pt-24 md:pt-32">
+      <span class="reveal-up font-mono text-xs uppercase tracking-[0.2em] text-accent">04 / Ko'nikmalar</span>
+      <h2 class="reveal-up font-display text-[clamp(2rem,5vw,3.75rem)] mt-4">Texnologik Arsenal</h2>
+      <p class="reveal-up text-mute mt-4 max-w-md text-sm md:text-base">Kursorni pastdagi maydonga olib boring — teglar jonlanadi.</p>
+    </div>
+
+    <div id="skills-field" class="relative h-[60vh] md:h-[75vh] mt-6">
+      <span class="skill-tag" data-skill>Python</span>
+      <span class="skill-tag" data-skill>PostgreSQL</span>
+      <span class="skill-tag" data-skill>Linux tizim ma'muri</span>
+      <span class="skill-tag" data-skill>Kiberxavfsizlik (CTF)</span>
+      <span class="skill-tag" data-skill>GameDev</span>
+      <span class="skill-tag" data-skill>Konvolyutsion neyron tarmoqlari (CNN)</span>
+      <span class="skill-tag" data-skill>Shell Scripting</span>
+      <span class="skill-tag" data-skill>UI/UX (Figma)</span>
+      <span class="skill-tag skill-tag--accent" data-skill>FastAPI</span>
+      <span class="skill-tag skill-tag--accent" data-skill>Uvicorn</span>
+      <span class="skill-tag skill-tag--accent" data-skill>Docker</span>
+      <span class="skill-tag skill-tag--accent" data-skill>Git / GitHub</span>
+    </div>
+  </section>
+
+  <section id="contact" class="relative border-t border-white/10 overflow-hidden">
+    <div class="marquee-wrap py-8 md:py-14 border-b border-white/10">
+      <div class="marquee-track font-display text-[11vw] md:text-[7vw] leading-none whitespace-nowrap text-transparent" style="-webkit-text-stroke:1.5px #f5f4ef;">
+        <span>BIRGALIKDA ISHLAYMIZ&nbsp;— BIRGALIKDA ISHLAYMIZ&nbsp;— BIRGALIKDA ISHLAYMIZ&nbsp;— </span>
+        <span aria-hidden="true">BIRGALIKDA ISHLAYMIZ&nbsp;— BIRGALIKDA ISHLAYMIZ&nbsp;— BIRGALIKDA ISHLAYMIZ&nbsp;— </span>
+      </div>
+    </div>
+
+    <div class="max-w-[1680px] mx-auto px-6 md:px-10 py-20 md:py-28 grid md:grid-cols-2 gap-14 md:gap-16">
+      <div class="reveal-up">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent">05 / Aloqa</span>
+        <h2 class="font-display text-[clamp(2rem,5vw,3.75rem)] mt-4 leading-[0.95]">Loyihangizni<br>muhokama qilaylik.</h2>
+        <p class="text-mute mt-8 max-w-sm">Tizim barqarorligini ta'minlash yoki hamkorlik uchun bog'laning — terminal orqali xabar yuboring.</p>
+
+        <div class="flex flex-col gap-3 mt-10 font-mono text-sm">
+          <a href="https://t.me/AAZiyodbek" target="_blank" rel="noopener" class="social-link magnetic">Telegram <span>↗</span></a>
+          <a href="https://www.instagram.com/ziyodbek.life" target="_blank" rel="noopener" class="social-link magnetic">Instagram <span>↗</span></a>
+          <a href="https://www.linkedin.com/in/aa.ziyodbek" target="_blank" rel="noopener" class="social-link magnetic">LinkedIn <span>↗</span></a>
+          <a href="https://github.com/ziyodbek0926" target="_blank" rel="noopener" class="social-link magnetic">GitHub <span>↗</span></a>
+        </div>
+      </div>
+
+      <form id="contact-form" class="reveal-up terminal-form glass rounded-2xl p-6 md:p-8" novalidate>
+        <div class="flex items-center gap-2 mb-6">
+          <span class="dot" style="background:#ff5f56"></span>
+          <span class="dot" style="background:#ffbd2e"></span>
+          <span class="dot" style="background:#d6ff3e"></span>
+          <span class="ml-auto font-mono text-[10px] text-mute">~/aloqa/yangi-xabar</span>
+        </div>
+
+        <label class="field">
+          <span class="prompt">ism ~</span>
+          <input type="text" name="name" placeholder="Ism" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span class="prompt">email ~</span>
+          <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+        </label>
+        <label class="field">
+          <span class="prompt">xabar ~</span>
+          <textarea name="message" rows="4" placeholder="Xabar" required></textarea>
+        </label>
+
+        <button type="submit" class="magnetic">
+          <span class="btn-label">Yuborish</span>
+          <span class="btn-success">✓ Yuborildi</span>
+        </button>
+      </form>
+    </div>
+
+    <footer class="border-t border-white/10 px-6 md:px-10 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-mute font-mono">
+      <span>© 2026 Ziyodbek Abdusattorov. Barcha huquqlar himoyalangan.</span>
+      <button id="back-to-top" class="magnetic uppercase tracking-[0.15em]">Tepaga ↑</button>
+    </footer>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
