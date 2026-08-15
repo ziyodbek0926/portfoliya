@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  var CONTACT_API = "/api/send-telegram";
+
   var REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var IS_DESKTOP = window.matchMedia("(pointer: fine)").matches;
   var IS_MOBILE = window.matchMedia("(max-width: 768px)").matches;
@@ -74,7 +76,7 @@
     window.addEventListener("mousedown", function () { ring.classList.add("cursor-active"); });
     window.addEventListener("mouseup", function () { ring.classList.remove("cursor-active"); });
 
-    document.querySelectorAll("a, button, .magnetic, .project-row, input, textarea").forEach(function (el) {
+    document.querySelectorAll("a, button, .magnetic, .project-card, .cert-thumb, input, textarea").forEach(function (el) {
       el.addEventListener("mouseenter", function () { ring.classList.add("cursor-hover"); });
       el.addEventListener("mouseleave", function () { ring.classList.remove("cursor-hover"); });
     });
@@ -327,27 +329,45 @@
   }
 
   function initScrollReveals() {
-    gsap.utils.toArray(".reveal-up").forEach(function (el) {
-      gsap.fromTo(
-        el,
-        { autoAlpha: 0, y: 46 },
-        {
-          autoAlpha: 1, y: 0, duration: 1, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" },
-        }
-      );
-    });
-
-    var rows = gsap.utils.toArray(".project-row");
-    if (rows.length) {
-      gsap.set(rows, { autoAlpha: 0, y: 40 });
-      ScrollTrigger.batch(rows, {
-        start: "top 90%",
-        onEnter: function (batch) {
-          gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power3.out" });
-        },
+    // Kartochkalar alohida (pastda, guruh bo'lib) animatsiya qilinadi —
+    // shuning uchun ularni umumiy .reveal-up ro'yxatidan chiqarib tashlaymiz,
+    // aks holda ikki marta animatsiya qilinib, miltillab qoladi.
+    gsap.utils
+      .toArray(".reveal-up:not(.project-card):not(.cert-card)")
+      .forEach(function (el) {
+        gsap.fromTo(
+          el,
+          { autoAlpha: 0, y: 46 },
+          {
+            autoAlpha: 1, y: 0, duration: 1, ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" },
+          }
+        );
       });
-    }
+
+    // DIQQAT 1: bu yerda ataylab "autoAlpha" EMAS, "opacity" ishlatilgan.
+    // autoAlpha qo'shimcha ravishda visibility:hidden qo'yadi, brauzer esa
+    // yashirin elementdagi loading="lazy" rasmlarni YUKLAMAYDI — natijada
+    // kartochka ochilgandan keyingina rasm yuklanib, bo'sh joy ko'rinib qoladi.
+    //
+    // DIQQAT 2: ScrollTrigger.batch ishlatilmaydi. batch faqat element ekranga
+    // KIRGANDA ishlaydi; agar sahifa allaqachon pastga skroll qilingan holda
+    // ochilsa (".../#certificates" havolasi yoki sahifani o'rtasidan yangilash),
+    // kartochkalar butunlay ko'rinmay qolardi. fromTo + scrollTrigger esa
+    // bunday holatda ham to'g'ri ishlaydi.
+    [".project-card", ".cert-card"].forEach(function (selector) {
+      gsap.utils.toArray(selector).forEach(function (card, i) {
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1, y: 0, duration: 0.75, ease: "power3.out",
+            delay: (i % 3) * 0.08, // qator ichida ketma-ket chiqish effekti
+            scrollTrigger: { trigger: card, start: "top 92%", once: true },
+          }
+        );
+      });
+    });
   }
 
   function initCounters() {
@@ -398,56 +418,58 @@
     });
   }
 
-  function initProjectPreview() {
-    if (!IS_DESKTOP || IS_MOBILE) return;
+  function initCertLightbox() {
+    var lb = document.getElementById("cert-lightbox");
+    if (!lb) return;
 
-    var rows = document.querySelectorAll(".project-row");
-    var panel = document.getElementById("project-preview");
-    var canvas = document.getElementById("preview-canvas");
-    if (!rows.length || !panel || !canvas || typeof THREE === "undefined") return;
+    var img = document.getElementById("cert-lightbox-img");
+    var caption = document.getElementById("cert-lightbox-caption");
+    var closeBtn = lb.querySelector(".cert-lightbox__close");
+    var lastFocused = null;
 
-    var w = 260, h = 340;
-    var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-    camera.position.z = 6;
+    function onKeydown(e) {
+      if (e.key === "Escape") closeLightbox();
+    }
 
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(w, h, false);
+    function openLightbox(src, title) {
+      lastFocused = document.activeElement;
+      img.setAttribute("src", src);
+      img.setAttribute("alt", title);
+      caption.textContent = title;
 
-    var geo = new THREE.IcosahedronGeometry(1.7, 0);
-    var mat = new THREE.MeshBasicMaterial({ color: 0xd6ff3e, wireframe: true, transparent: true, opacity: 0.9 });
-    var mesh = new THREE.Mesh(geo, mat);
-    scene.add(mesh);
+      lb.hidden = false;
+      requestAnimationFrame(function () { lb.classList.add("is-open"); });
 
-    gsap.ticker.add(function () {
-      mesh.rotation.x += 0.006;
-      mesh.rotation.y += 0.009;
-      renderer.render(scene, camera);
-    });
+      if (window.__lenis) window.__lenis.stop();
+      document.addEventListener("keydown", onKeydown);
+      closeBtn.focus();
+    }
 
-    var xTo = gsap.quickTo(panel, "x", { duration: 0.5, ease: "power3" });
-    var yTo = gsap.quickTo(panel, "y", { duration: 0.5, ease: "power3" });
+    function closeLightbox() {
+      lb.classList.remove("is-open");
+      if (window.__lenis) window.__lenis.start();
+      document.removeEventListener("keydown", onKeydown);
 
-    window.addEventListener("mousemove", function (e) {
-      xTo(e.clientX + 30);
-      yTo(e.clientY);
-    });
+      setTimeout(function () {
+        lb.hidden = true;
+        img.setAttribute("src", "");
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }, 300);
+    }
 
-    var palette = [0xd6ff3e, 0x9be7ff, 0xff8a5c, 0xc79bff, 0x7cffb2, 0xffe27c];
-
-    rows.forEach(function (row, idx) {
-      row.addEventListener("mouseenter", function () {
-        gsap.to(panel, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "power3.out" });
-        var c = new THREE.Color(palette[idx % palette.length]);
-        gsap.to(mat.color, { r: c.r, g: c.g, b: c.b, duration: 0.4 });
+    document.querySelectorAll(".cert-thumb").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openLightbox(
+          btn.getAttribute("data-cert-src"),
+          btn.getAttribute("data-cert-title") || ""
+        );
       });
-      row.addEventListener("mouseleave", function () {
-        gsap.to(panel, { autoAlpha: 0, scale: 0.9, duration: 0.35, ease: "power3.in" });
-      });
     });
 
-    gsap.set(panel, { autoAlpha: 0, scale: 0.9, transformOrigin: "center center" });
+    closeBtn.addEventListener("click", closeLightbox);
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb) closeLightbox();
+    });
   }
 
   function initSkillsField() {
@@ -549,19 +571,71 @@
   function initContactForm() {
     var form = document.getElementById("contact-form");
     if (!form) return;
+
     var btn = form.querySelector('button[type="submit"]');
+    var statusEl = document.getElementById("form-status");
+
+    function fieldValue(fieldName) {
+      var el = form.elements[fieldName];
+      return el && typeof el.value === "string" ? el.value.trim() : "";
+    }
+
+    function setStatus(text, kind) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.classList.remove("is-error", "is-ok");
+      if (kind) statusEl.classList.add(kind);
+      statusEl.classList.toggle("is-visible", Boolean(text));
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
 
-      btn.classList.add("is-success");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
       btn.disabled = true;
-      setTimeout(function () {
-        btn.classList.remove("is-success");
-        btn.disabled = false;
-        form.reset();
-      }, 2600);
+      btn.classList.add("is-loading");
+      setStatus("Yuborilmoqda...", null);
+
+      fetch(CONTACT_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: fieldValue("name"),
+          email: fieldValue("email"),
+          message: fieldValue("message"),
+          website: fieldValue("website"), 
+        }),
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.ok && result.data && result.data.ok) {
+            btn.classList.add("is-success");
+            setStatus("Xabaringiz yuborildi. Tez orada bog'lanaman.", "is-ok");
+            form.reset();
+            setTimeout(function () { btn.classList.remove("is-success"); }, 2600);
+          } else {
+            setStatus(
+              (result.data && result.data.error) ||
+                "Xabar yuborilmadi. Iltimos keyinroq urinib ko'ring.",
+              "is-error"
+            );
+          }
+        })
+        .catch(function () {
+          setStatus("Aloqa xatosi. Internetni tekshirib, qayta urinib ko'ring.", "is-error");
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.classList.remove("is-loading");
+        });
     });
   }
 
@@ -571,7 +645,7 @@
     var formatter = new Intl.DateTimeFormat("uz-UZ", {
       timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
     });
-    function tick() { el.textContent = "Samarqand, UZ — " + formatter.format(new Date()); }
+    function tick() { el.textContent = "Namangan, UZ — " + formatter.format(new Date()); }
     tick();
     setInterval(tick, 1000);
   }
@@ -604,7 +678,7 @@
     safe("initScrollReveals", initScrollReveals);
     safe("initCounters", initCounters);
     safe("initHorizontalExperience", initHorizontalExperience);
-    safe("initProjectPreview", initProjectPreview);
+    safe("initCertLightbox", initCertLightbox);
     safe("initSkillsField", initSkillsField);
     safe("initContactForm", initContactForm);
     safe("initClock", initClock);

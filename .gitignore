@@ -1,0 +1,21 @@
+# Maxfiy ma'lumotlar — HECH QACHON git'ga tushmasin!
+.env
+.env.local
+.env*.local
+
+# Rasmlarning asl (siqilmagan) nusxalari — 90MB+, saytga kerak emas
+rasmlar-asl/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Vercel
+.vercel
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
